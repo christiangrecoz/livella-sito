@@ -551,6 +551,99 @@ footer a{color:var(--calce)}
 .fluttua .chip.c2{animation:galleggia 6.5s ease-in-out -4s infinite}
 @keyframes galleggia{50%{transform:translateY(-8px)}}
 
+
+/* ===== effetti in più (dicembre 2026) ===== */
+/* dal cantiere all'ufficio: racconto allo scorrimento */
+.flusso{position:relative;background:var(--antracite);color:var(--calce)}
+.flusso::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 70% 55%,rgba(242,194,48,.10),transparent 70%);pointer-events:none}
+.flusso-palco{position:relative;padding:96px 0}
+.flusso-testa{margin-bottom:44px}
+.flusso-eti{display:inline-block;font-size:14px;font-weight:700;border:1.5px solid var(--giallo);color:var(--giallo);padding:4px 12px;border-radius:999px;margin-bottom:16px}
+.flusso-scena{position:relative;display:grid;grid-template-columns:clamp(150px,23vh,215px) minmax(240px,1fr) clamp(400px,58vh,600px);grid-template-areas:"tel passi pc";gap:40px;align-items:center}
+.flusso-tel{grid-area:tel;position:relative;background:#0F1215;border-radius:34px;padding:7px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7),0 0 0 1px rgba(246,245,241,.08);z-index:2}
+.flusso-tel img{width:100%;height:auto;border-radius:28px}
+.flusso-flash{position:absolute;inset:7px;border-radius:28px;background:#fff;opacity:0;pointer-events:none}
+.flusso-tocco{position:absolute;left:26%;top:37.5%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:3px solid var(--giallo);opacity:0;pointer-events:none}
+.flusso-pc{grid-area:pc;position:relative;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.75),0 0 0 1px rgba(246,245,241,.1);z-index:2}
+.flusso-pc .finestra-barra{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#EFEDE7;border-bottom:1px solid var(--malta);color:var(--cemento);font-size:12px}
+.flusso-pc .finestra-barra i{width:10px;height:10px;border-radius:50%;background:#D3CFC4}
+.flusso-pc .finestra-barra span{margin-left:12px}
+.flusso-pc .finestra-barra .conta{margin-left:auto}
+.flusso-pila{position:relative;aspect-ratio:16/10;overflow:hidden}
+.flusso-pila img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;opacity:0;transform:scale(1.04);transition:opacity .5s var(--ease),transform .7s var(--ease)}
+.flusso-pila img.on{opacity:1;transform:none}
+.flusso-hl{position:absolute;border:3px solid var(--giallo);border-radius:10px;box-shadow:0 0 0 2000px rgba(27,31,35,.28),0 0 22px rgba(242,194,48,.75);opacity:0;pointer-events:none;transition:left .5s var(--ease),top .5s var(--ease),width .5s var(--ease),height .5s var(--ease)}
+.flusso-filo{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
+.flusso-filo path{fill:none;stroke:var(--giallo);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:.85;filter:drop-shadow(0 0 6px rgba(242,194,48,.6))}
+.flusso-pacco{position:absolute;left:0;top:0;z-index:4;display:flex;align-items:center;gap:10px;background:#fff;color:var(--antracite);border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.25;white-space:nowrap;box-shadow:0 20px 34px -14px rgba(0,0,0,.75);opacity:0;pointer-events:none;will-change:transform}
+.flusso-pacco b{display:block;font-size:15px}
+.flusso-pacco small{color:var(--cemento);font-size:13px}
+.flusso-pacco .ico{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--giallo);flex:none}
+.flusso-pacco .ico svg{width:18px;height:18px;fill:none;stroke:var(--antracite);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.flusso-passi{grid-area:passi;list-style:none;margin:0;padding:0;display:grid;gap:26px;align-self:end;padding-bottom:8px}
+.flusso-passi li{display:flex;flex-direction:column;gap:6px}
+.flusso-passi .ora{font-size:15px;font-weight:800;color:var(--giallo);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.flusso-passi b{font-size:clamp(22px,2.3vw,30px);line-height:1.1;font-weight:850;font-variation-settings:"wdth" 118;letter-spacing:-.01em}
+.flusso-passi .esito{color:#BFC3C7;font-size:17px}
+.flusso-tacche{display:none}
+/* versione animata: la sezione resta ferma mentre scorri */
+.js-anim .flusso{height:340vh}
+.js-anim .flusso-palco{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding:64px 0 24px}
+.js-anim .flusso-wrap{width:100%}
+.js-anim .flusso-passi{gap:0}
+.js-anim .flusso-passi li{grid-area:1/1;opacity:0;transform:translateY(18px);transition:opacity .45s var(--ease),transform .55s var(--ease)}
+.js-anim .flusso-passi li.on{opacity:1;transform:none}
+.js-anim .flusso-tacche{grid-area:passi;align-self:start;display:flex;gap:8px}
+.flusso-tacche i{flex:1;height:4px;border-radius:4px;background:#3A4148;overflow:hidden;position:relative}
+.flusso-tacche i::after{content:"";position:absolute;inset:0;background:var(--giallo);transform-origin:left;transform:scaleX(var(--f,0))}
+@media (max-width:900px){
+  .flusso-palco{padding:72px 0}
+  .flusso-testa{margin-bottom:16px}
+  .flusso-eti{font-size:12px;margin-bottom:10px;padding:3px 10px}
+  .flusso-testa h2{font-size:clamp(26px,7.4vw,36px)}
+  .flusso-scena{grid-template-columns:clamp(78px,22vw,110px) minmax(0,1fr);grid-template-areas:"pc pc" "tel passi";gap:18px 18px;align-items:start}
+  .flusso-tel{border-radius:20px;padding:4px}
+  .flusso-tel img,.flusso-flash{border-radius:16px}
+  .flusso-flash{inset:4px}
+  .flusso-tocco{width:28px;height:28px;margin:-14px 0 0 -14px;border-width:2px}
+  .flusso-pc{border-radius:10px}
+  .flusso-pc .finestra-barra{height:26px;padding:0 10px}
+  .flusso-pc .finestra-barra i{width:7px;height:7px}
+  .flusso-passi{align-self:start;padding-top:18px}
+  .flusso-passi li{gap:4px}
+  .flusso-passi .ora{font-size:13px}
+  .flusso-passi b{font-size:18px}
+  .flusso-passi .esito{font-size:14px;line-height:1.4}
+  .flusso-pacco{padding:7px 10px;font-size:12px;gap:8px;border-radius:11px}
+  .flusso-pacco b{font-size:13px}.flusso-pacco small{font-size:11px}
+  .flusso-pacco .ico{width:24px;height:24px;border-radius:7px}
+  .js-anim .flusso{height:360vh}
+  .js-anim .flusso-palco{padding:76px 0 12px;align-items:flex-start}
+  body.in-flusso .barra-mobile{transform:translateY(150%)!important}
+  .js-anim .flusso-tacche{align-self:start}
+}
+
+/* titoli che entrano parola per parola */
+.js-anim h2.split.rv{opacity:1;transform:none}
+h2.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+h2.split .w>span{display:inline-block}
+.js-anim h2.split .w>span{transform:translateY(110%);transition:transform .9s var(--ease);transition-delay:calc(var(--i,0) * 55ms)}
+.js-anim h2.split.in .w>span{transform:none}
+
+/* luce che segue il mouse sulle schede scure */
+.problemi-grid>div{position:relative;border-radius:20px;padding:26px;margin:-26px;isolation:isolate}
+.problemi-grid>div::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;opacity:0;transition:opacity .4s;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(242,194,48,.13),transparent 65%),rgba(246,245,241,.03);box-shadow:inset 0 0 0 1px rgba(246,245,241,.07)}
+.problemi-grid>div:hover::before{opacity:1}
+
+/* telefono dell'hero in 3D col mouse */
+.scena{transition:transform .6s var(--ease);transform-style:preserve-3d}
+.hero{perspective:1400px}
+
+/* pulsante del video: impulso giallo */
+.video-play .tondo{animation-name:pulsaGiallo}
+@keyframes pulsaGiallo{0%{box-shadow:0 0 0 0 rgba(242,194,48,.55)}70%{box-shadow:0 0 0 26px rgba(242,194,48,0)}100%{box-shadow:0 0 0 0 rgba(242,194,48,0)}}
+@media (prefers-reduced-motion:reduce){.flusso-pacco,.flusso-filo{display:none}}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -662,6 +755,41 @@ footer a{color:var(--calce)}
 p.addEventListener('click',function(){b.classList.add('va');v.controls=true;try{v.play()}catch(e){}});
 v.addEventListener('play',function(){b.classList.add('va');v.controls=true});})();
 </script>
+
+<section class="flusso" id="flusso" aria-labelledby="flusso-t">
+  <div class="flusso-palco" id="flussoPalco">
+    <div class="wrap flusso-wrap">
+      <div class="flusso-testa">
+        <span class="flusso-eti">Dal cantiere all’ufficio</span>
+        <h2 id="flusso-t" class="big">Succede in cantiere, lo vedi in ufficio.</h2>
+      </div>
+      <div class="flusso-scena" id="flussoScena">
+        <svg class="flusso-filo" id="flussoFilo" aria-hidden="true"><path id="flussoPath" pathLength="1"/></svg>
+        <div class="flusso-tel" id="flussoTel" aria-hidden="true">
+          <img src="img/telefono.webp" width="640" height="1385" loading="lazy" alt="">
+          <span class="flusso-flash" id="flussoFlash"></span>
+          <span class="flusso-tocco" id="flussoTocco"></span>
+        </div>
+        <div class="flusso-pc" id="flussoPc" aria-hidden="true">
+          <div class="finestra-barra"><i></i><i></i><i></i><span id="flussoNome">Oggi</span><span class="conta">ufficio</span></div>
+          <div class="flusso-pila" id="flussoPila">
+            <img class="on" src="img/oggi.webp" width="1600" height="1000" loading="lazy" alt="">
+            <img src="img/bolle.webp" width="1600" height="1000" loading="lazy" alt="">
+            <img src="img/registro.webp" width="1600" height="1000" loading="lazy" alt="">
+            <span class="flusso-hl" id="flussoHl"></span>
+          </div>
+        </div>
+        <div class="flusso-pacco" id="flussoPacco" aria-hidden="true"><span class="ico"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b id="paccoT">Turno iniziato</b><small id="paccoS">Marco · Cantiere Bassi</small></span></div>
+        <ol class="flusso-passi" id="flussoPassi">
+          <li class="on"><span class="ora">07:58</span><b>Marco avvia il turno in cantiere.</b><span class="esito">In ufficio vedi subito chi è al lavoro e le ore di oggi.</span></li>
+          <li><span class="ora">10:40</span><b>Arriva il materiale: Luca fotografa la bolla.</b><span class="esito">La bolla è già sul cantiere giusto, pronta da controllare con la fattura.</span></li>
+          <li><span class="ora">Fine mese</span><b>Il riepilogo ore è già pronto.</b><span class="esito">Un clic su Rapporto PDF e lo mandi al consulente del lavoro.</span></li>
+        </ol>
+        <div class="flusso-tacche" aria-hidden="true"><i id="ft0"></i><i id="ft1"></i><i id="ft2"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="vetrina" id="app" aria-labelledby="app-t">
   <div class="wrap">
@@ -1227,6 +1355,99 @@ v.addEventListener('play',function(){b.classList.add('va');v.controls=true});})(
       }
     });
   });
+}
+</script>
+<script>
+/* ===== effetti in più (dicembre 2026) ===== */
+{
+  const anim = document.documentElement.classList.contains('js-anim');
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const ease = x => { x = clamp(x, 0, 1); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+
+  /* titoli parola per parola */
+  if (anim) document.querySelectorAll('h2.big.rv').forEach(h => {
+    if (h.querySelector('*')) return;
+    const parole = h.textContent.trim().split(/\s+/);
+    h.setAttribute('aria-label', h.textContent.trim());
+    h.innerHTML = parole.map((p, i) => '<span class="w" aria-hidden="true"><span style="--i:' + i + '">' + p + '</span></span>').join(' ');
+    h.classList.add('split');
+  });
+
+  /* luce che segue il mouse */
+  if (matchMedia('(hover: hover)').matches) document.querySelectorAll('.problemi-grid>div').forEach(c => {
+    c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+  });
+
+  /* telefono dell'hero in 3D col mouse */
+  const scena = document.getElementById('scena'), heroEl = document.querySelector('.hero');
+  if (anim && scena && matchMedia('(hover: hover)').matches) {
+    heroEl.addEventListener('pointermove', e => {
+      const r = heroEl.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+      scena.style.transform = 'rotateY(' + (px * 14).toFixed(2) + 'deg) rotateX(' + (-py * 10).toFixed(2) + 'deg)';
+    });
+    heroEl.addEventListener('pointerleave', () => { scena.style.transform = ''; });
+  }
+
+  /* dal cantiere all'ufficio */
+  const sez = document.getElementById('flusso');
+  if (sez) {
+    const scenaF = document.getElementById('flussoScena'), tel = document.getElementById('flussoTel'), pc = document.getElementById('flussoPc');
+    const path = document.getElementById('flussoPath'), filo = document.getElementById('flussoFilo');
+    const pacco = document.getElementById('flussoPacco'), pT = document.getElementById('paccoT'), pS = document.getElementById('paccoS');
+    const imgs = [...document.querySelectorAll('#flussoPila img')], hl = document.getElementById('flussoHl'), nome = document.getElementById('flussoNome');
+    const passi = [...document.querySelectorAll('#flussoPassi li')], tacche = [0, 1, 2].map(i => document.getElementById('ft' + i));
+    const flash = document.getElementById('flussoFlash'), tocco = document.getElementById('flussoTocco');
+    const D = [
+      {t: 'Turno iniziato', s: 'Marco · Cantiere Bassi', nome: 'Oggi', hl: [72, 796, 1528, 918]},
+      {t: 'Bolla 1187', s: 'Edilmarket · 412,50 €', nome: 'Bolle', hl: [72, 462, 1528, 652]},
+      {t: 'Ore del mese', s: '6 dipendenti · 4 cantieri', nome: 'Registro ore', hl: [944, 174, 1281, 222]}
+    ];
+    let attivo = -1, imgOn = 0, tick = false;
+    const setImg = i => { if (i === imgOn) return; imgs[imgOn].classList.remove('on'); imgs[i].classList.add('on'); imgOn = i; nome.textContent = D[i].nome; };
+    const setPasso = i => { if (i === attivo) return; attivo = i; passi.forEach((li, k) => li.classList.toggle('on', k === i)); pT.textContent = D[i].t; pS.textContent = D[i].s; const h = D[i].hl; hl.style.left = (h[0] / 16) + '%'; hl.style.top = (h[1] / 10) + '%'; hl.style.width = ((h[2] - h[0]) / 16) + '%'; hl.style.height = ((h[3] - h[1]) / 10) + '%'; };
+    if (!anim) { passi.forEach(li => li.classList.add('on')); }
+    else {
+      function disegna(){
+        tick = false;
+        const r = sez.getBoundingClientRect();
+        const corsa = r.height - innerHeight;
+        const p = clamp(-r.top / corsa, 0, .9999);
+        document.body.classList.toggle('in-flusso', r.top < innerHeight * .5 && r.bottom > innerHeight * .5);
+        const s = Math.floor(p * 3), q = p * 3 - s;
+        setPasso(s);
+        tacche.forEach((t, i) => t.style.setProperty('--f', i < s ? 1 : i > s ? 0 : clamp(q / .9, 0, 1)));
+        // punti di partenza e arrivo
+        const b = scenaF.getBoundingClientRect(), a = tel.getBoundingClientRect(), z = pc.getBoundingClientRect();
+        const x0 = a.left + a.width * .5 - b.left, y0 = a.top + a.height * .38 - b.top;
+        const x1 = z.left + z.width * .5 - b.left, y1 = z.top + z.height * .55 - b.top;
+        const mob = z.top + 10 < a.top; // telefono sotto il computer
+        const cx = (x0 + x1) / 2 + (mob ? z.width * .25 : 0), cy = mob ? (y0 + y1) / 2 : Math.min(y0, y1) - b.height * .32;
+        path.setAttribute('d', 'M' + x0.toFixed(1) + ' ' + y0.toFixed(1) + ' Q' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + x1.toFixed(1) + ' ' + y1.toFixed(1));
+        const t = ease((q - .14) / .42);
+        path.style.strokeDashoffset = (1 - t).toFixed(3);
+        filo.style.opacity = (q < .1 ? q / .1 : q > .8 ? clamp((1 - q) / .2, 0, 1) : 1).toFixed(2);
+        const u = 1 - t, px = u * u * x0 + 2 * u * t * cx + t * t * x1, py = u * u * y0 + 2 * u * t * cy + t * t * y1;
+        const arrivo = clamp((q - .56) / .08, 0, 1);
+        const vis = q < .08 ? clamp((q - .02) / .06, 0, 1) : 1 - arrivo;
+        const sc = (.7 + .3 * clamp(q / .14, 0, 1)) * (1 - .4 * arrivo);
+        pacco.style.opacity = vis.toFixed(2);
+        pacco.style.transform = 'translate(' + (px - pacco.offsetWidth / 2).toFixed(1) + 'px,' + (py - pacco.offsetHeight / 2).toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')';
+        // in cantiere: tocco sul turno, flash della foto
+        tocco.style.opacity = s === 0 && q < .2 ? (Math.sin(q / .2 * Math.PI)).toFixed(2) : 0;
+        tocco.style.transform = 'scale(' + (1 + q * 3).toFixed(2) + ')';
+        flash.style.opacity = s === 1 && q > .04 && q < .16 ? (.85 * Math.sin((q - .04) / .12 * Math.PI)).toFixed(2) : 0;
+        // in ufficio: schermata e evidenziazione
+        setImg(q > .55 ? s : Math.max(0, s - 1));
+        hl.style.opacity = (q > .55 ? clamp((q - .58) / .1, 0, 1) : 0).toFixed(2);
+        pc.style.transform = 'scale(' + (1 + .015 * Math.sin(clamp((q - .55) / .12, 0, 1) * Math.PI)).toFixed(4) + ')';
+      }
+      const chiedi = () => { if (!tick) { tick = true; requestAnimationFrame(disegna); } };
+      addEventListener('scroll', chiedi, {passive: true});
+      addEventListener('resize', chiedi);
+      disegna();
+    }
+  }
 }
 </script>
 </body>
