@@ -187,6 +187,20 @@ p{margin:0}
 @media (max-width:820px){.problemi-grid{grid-template-columns:1fr;gap:36px}.problemi{padding:80px 0 64px}}
 
 /* vetrina */
+.video{padding:8px 0 104px}
+.video-testa{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:40px}
+.video-testa .lead{color:#BFC3C7;margin-top:14px}
+.video-box{position:relative;border-radius:22px;overflow:hidden;background:#111;box-shadow:0 40px 90px rgba(0,0,0,.45),0 0 0 1px rgba(246,245,241,.08);aspect-ratio:16/9}
+.video-box video{display:block;width:100%;height:100%;object-fit:cover;background:#111}
+.video-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:16px;border:0;cursor:pointer;background:rgba(27,31,35,.62);color:var(--calce);font:inherit;font-size:20px;font-weight:700;transition:background .4s var(--ease)}
+.video-play:hover{background:rgba(27,31,35,.5)}
+.video-play .tondo{width:92px;height:92px;border-radius:50%;background:var(--giallo);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 0 rgba(242,194,48,.55);animation:pulsa 2.2s var(--ease) infinite;transition:transform .35s var(--molla)}
+.video-play:hover .tondo{transform:scale(1.08)}
+.video-play .tondo svg{width:34px;height:34px;margin-left:5px;fill:var(--antracite)}
+@keyframes pulsa{0%{box-shadow:0 0 0 0 rgba(242,194,48,.55)}70%{box-shadow:0 0 0 26px rgba(242,194,48,0)}100%{box-shadow:0 0 0 0 rgba(242,194,48,0)}}
+.video-box.va .video-play{display:none}
+@media (max-width:720px){.video{padding:0 0 72px}.video-box{border-radius:14px}.video-play .tondo{width:68px;height:68px}.video-play span.t{display:none}}
+@media (prefers-reduced-motion:reduce){.video-play .tondo{animation:none}}
 .vetrina{padding:110px 0 40px}
 .vetrina-testa{margin-bottom:56px}
 .vetrina-testa .lead{margin-top:16px}
@@ -564,6 +578,7 @@ footer a{color:var(--calce)}
 <div class="foglio" id="foglio" aria-hidden="true">
   <ul>
     <li><a class="mvoce" href="#app">L’app</a></li>
+    <li><a class="mvoce" href="#video">Video</a></li>
     <li><a class="mvoce" href="#funzioni">Funzioni</a></li>
     <li><a class="mvoce" href="#come">Come funziona</a></li>
     <li><a class="mvoce" href="#prezzo">Prezzo</a></li>
@@ -584,7 +599,7 @@ footer a{color:var(--calce)}
         <p class="lead">Ore dei dipendenti, cantieri, foto, bolle e preventivi in un’unica app. Gli operai segnano tutto dal telefono, tu vedi tutto dall’ufficio. Niente più fogli ore e gruppi WhatsApp.</p>
         <div class="azioni">
           <a class="btn btn-giallo" href="#contatti">Prova gratis per un mese</a>
-          <a class="btn btn-linea" href="#app">Guarda l’app</a>
+          <a class="btn btn-linea" href="#video">Guarda il video</a>
         </div>
         <p class="nota">Funziona su telefono, tablet e computer, senza installare nulla.</p>
       </div>
@@ -627,6 +642,26 @@ footer a{color:var(--calce)}
     </div>
   </div>
 </section>
+
+<section class="scuro video su-scuro" id="video" aria-labelledby="video-t">
+  <div class="wrap">
+    <div class="video-testa">
+      <div>
+        <h2 id="video-t" class="big rv">Guarda come funziona.</h2>
+        <p class="lead rv" style="--d:.1s">Tutta l’app spiegata passo per passo in due minuti e mezzo, con i sottotitoli.</p>
+      </div>
+    </div>
+    <div class="video-box rv" style="--d:.15s" id="videoBox">
+      <video id="videoLivella" src="img/livella-video.mp4" poster="img/livella-video-poster.jpg" preload="none" playsinline width="1920" height="1080" aria-label="Video: come funziona Livella"></video>
+      <button class="video-play" type="button" id="videoPlay" aria-label="Guarda il video"><span class="tondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="t">Guarda il video · 2:35</span></button>
+    </div>
+  </div>
+</section>
+<script>
+(function(){var b=document.getElementById('videoBox'),v=document.getElementById('videoLivella'),p=document.getElementById('videoPlay');if(!b||!v||!p)return;
+p.addEventListener('click',function(){b.classList.add('va');v.controls=true;try{v.play()}catch(e){}});
+v.addEventListener('play',function(){b.classList.add('va');v.controls=true});})();
+</script>
 
 <section class="vetrina" id="app" aria-labelledby="app-t">
   <div class="wrap">
