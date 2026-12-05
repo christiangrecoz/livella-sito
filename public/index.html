@@ -644,6 +644,181 @@ h2.split .w>span{display:inline-block}
 @keyframes pulsaGiallo{0%{box-shadow:0 0 0 0 rgba(242,194,48,.55)}70%{box-shadow:0 0 0 26px rgba(242,194,48,0)}100%{box-shadow:0 0 0 0 rgba(242,194,48,0)}}
 @media (prefers-reduced-motion:reduce){.flusso-pacco,.flusso-filo{display:none}}
 
+
+/* ===== seconda tornata di effetti ===== */
+/* livella in 3D */
+.livella-3d{perspective:900px;transform-style:preserve-3d}
+.livella-3d .livella{box-shadow:0 2px 0 #E2B52A,0 4px 0 #D3A71F,0 6px 0 #C49A18,0 8px 0 #B48D14,0 10px 0 #A27F10,0 30px 40px -18px rgba(27,31,35,.55),inset 0 1px 0 rgba(255,255,255,.6)}
+.livella-giro{transform-origin:50% 50%;will-change:transform}
+.fiala::after{content:"";position:absolute;left:10px;right:10px;top:4px;height:6px;border-radius:6px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75) 20%,rgba(255,255,255,.2) 60%,transparent);pointer-events:none}
+.livella-esito{position:absolute;left:50%;top:-34px;transform:translate(-50%,6px);font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--verde);background:#E5F2E9;padding:4px 10px;border-radius:999px;opacity:0;transition:opacity .35s,transform .45s var(--molla);pointer-events:none;white-space:nowrap}
+.in-bolla-ok .livella-esito{opacity:1;transform:translate(-50%,0)}
+
+/* puntatore a bolla */
+.cursore{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;pointer-events:none;z-index:60;border:2px solid rgba(217,169,22,.9);background:radial-gradient(circle at 38% 32%,rgba(255,255,255,.7),rgba(242,194,48,.18) 60%,rgba(242,194,48,.08));transition:width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),opacity .3s,background .3s;opacity:0;mix-blend-mode:multiply}
+.cursore.vis{opacity:1}
+.cursore.su{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(242,194,48,.25)}
+@media (hover:none),(pointer:coarse){.cursore{display:none}}
+
+/* dal progetto al cantiere */
+.progetto{position:relative;background:#16191D;color:var(--calce);background-image:linear-gradient(rgba(242,194,48,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(242,194,48,.06) 1px,transparent 1px);background-size:32px 32px}
+.pg-palco{padding:96px 0}
+.pg-wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:48px;align-items:center}
+.pg-testo h2{margin-bottom:34px}
+.pg-fasi{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:10px}
+.pg-fasi li{display:flex;gap:14px;align-items:baseline;font-size:22px;font-weight:800;font-variation-settings:"wdth" 115;color:#5E666E;transition:color .4s}
+.pg-fasi li span{font-size:14px;color:inherit;font-variant-numeric:tabular-nums}
+.pg-fasi li.on{color:var(--calce)}
+.pg-fasi li.on span{color:var(--giallo)}
+.pg-nota{color:#BFC3C7;max-width:28em;font-size:18px}
+.pg-svg{width:100%;height:auto;overflow:visible}
+.pg-svg .ln{fill:none;stroke:var(--calce);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.pg-svg .ln2{fill:none;stroke:var(--calce);stroke-width:1.5}
+.pg-svg .mt{fill:#C9633F;stroke:#16191D;stroke-width:1}
+.pg-svg .mt:nth-child(3n){fill:#B9573A}.pg-svg .mt:nth-child(5n){fill:#D4724C}
+.pg-tetto{fill:#3A4148}
+.pg-vetro{fill:#2A3036;transition:fill .6s}
+.pg-svg.accesa .pg-vetro{fill:var(--giallo)}
+.pg-shot{opacity:0;transition:opacity .8s var(--ease)}
+.pg-svg.accesa .pg-shot{opacity:1}
+.pg-q{fill:var(--giallo);font:700 16px Archivo,sans-serif}
+.js-anim .progetto{height:260vh}
+.js-anim .pg-palco{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding:72px 0 24px}
+.js-anim .pg-wrap{width:100%}
+.js-anim .pg-svg .ln{stroke-dasharray:1;stroke-dashoffset:var(--o,1)}
+@media (max-width:900px){
+  .pg-wrap{grid-template-columns:1fr;gap:18px}
+  .pg-testo h2{margin-bottom:16px;font-size:clamp(28px,8vw,40px)}
+  .pg-fasi{grid-template-columns:repeat(3,auto);gap:6px 14px;margin-bottom:12px}
+  .pg-fasi li{font-size:14px;flex-direction:column;gap:0}
+  .pg-nota{font-size:15px}
+  .js-anim .pg-palco{align-items:flex-start;padding-top:80px}
+}
+
+/* demo da toccare */
+.demo [hidden]{display:none!important}
+@media (max-width:820px){body.in-demo .barra-mobile{transform:translateY(150%)!important}}
+.demo{padding:110px 0 100px;background:var(--calce);position:relative;overflow:hidden}
+.demo::before{content:"";position:absolute;width:760px;height:760px;left:-260px;top:120px;border-radius:50%;background:radial-gradient(circle,rgba(242,194,48,.22),transparent 65%);pointer-events:none}
+.demo-testa{margin-bottom:40px;position:relative}
+.demo-testa .lead{margin-top:14px}
+.demo-eti{display:inline-block;font-size:14px;font-weight:700;background:var(--antracite);color:var(--giallo);padding:5px 12px;border-radius:999px;margin-bottom:16px}
+.demo-grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:56px;align-items:start;position:relative}
+.demo-guida{display:flex;align-items:center;gap:10px;font-size:16px;margin-bottom:14px;min-height:32px}
+.demo-guida .n{width:28px;height:28px;border-radius:50%;background:var(--giallo);display:grid;place-items:center;font-weight:900;font-size:14px;flex:none}
+.demo-tel{position:relative;width:320px;height:640px;background:var(--calce);border-radius:46px;border:10px solid var(--antracite);box-shadow:0 50px 80px -40px rgba(27,31,35,.6),0 0 0 1px rgba(27,31,35,.2);overflow:hidden;font-size:14px;line-height:1.3}
+.dt-testa{height:70px;background:var(--antracite);color:#fff;display:flex;align-items:flex-end;gap:8px;padding:0 16px 12px}
+.dt-logo{width:22px;height:22px;border-radius:6px;background:var(--giallo);position:relative}
+.dt-logo i{position:absolute;inset:7px 4px;border-radius:9px;background:var(--antracite)}
+.dt-testa b{font-size:15px}
+.dt-pill{margin-left:auto;background:var(--giallo);color:var(--antracite);font-size:11px;font-weight:700;padding:4px 8px;border-radius:7px}
+.dt-corpo{padding:16px;display:flex;flex-direction:column;gap:12px}
+.dt-ciao b{display:block;font-size:20px}.dt-ciao small{color:var(--cemento)}
+.dt-cant{background:#fff;border:1px solid var(--malta);border-radius:16px;padding:14px;transition:background .4s,border-color .4s}
+.dt-cant small{display:block;color:var(--cemento);font-size:12px;margin-bottom:4px}
+.dt-cant b{display:block;font-size:16px}
+.dt-cant span{color:var(--cemento);font-size:12px}
+.dt-cant.attivo{background:#EAF5EE;border-color:#9CCBAD}
+.dt-timer{display:flex;align-items:baseline;gap:8px;margin-top:10px}
+.dt-timer span{font-size:30px;font-weight:900;font-variation-settings:"wdth" 120;font-variant-numeric:tabular-nums;color:var(--antracite);letter-spacing:-.02em}
+.dt-timer em{font-style:normal;font-size:12px;font-weight:700;color:var(--verde)}
+.dt-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border-radius:14px;border:0;font:700 15px Archivo,sans-serif;line-height:1.15;cursor:pointer;transition:transform .15s,background .2s}
+.dt-btn:active{transform:scale(.97)}
+.dt-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dt-giallo{background:var(--giallo);color:var(--antracite);box-shadow:inset 0 -3px 0 var(--giallo-scuro)}
+.dt-scuro{background:var(--antracite);color:#fff}
+.dt-linea{background:#fff;color:var(--antracite);border:2px dashed #D9C27A}
+.dt-azioni{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dt-azioni .dt-scuro{grid-column:span 2}
+.dt-azioni .fatto{border-style:solid;border-color:#9CCBAD;background:#EAF5EE;color:var(--verde)}
+.prossimo{animation:richiama 1.6s ease-in-out infinite}
+@keyframes richiama{0%,100%{box-shadow:0 0 0 0 rgba(242,194,48,.0)}50%{box-shadow:0 0 0 7px rgba(242,194,48,.45)}}
+.dt-giallo.prossimo{animation:richiamaG 1.6s ease-in-out infinite}
+@keyframes richiamaG{0%,100%{box-shadow:inset 0 -3px 0 var(--giallo-scuro),0 0 0 0 rgba(242,194,48,0)}50%{box-shadow:inset 0 -3px 0 var(--giallo-scuro),0 0 0 8px rgba(242,194,48,.45)}}
+.dt-fine{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:10px}
+.dt-fine .ok{width:64px;height:64px;border-radius:50%;background:#EAF5EE;display:grid;place-items:center;animation:pop .5s var(--molla) both}
+.dt-fine .ok svg{width:34px;height:34px;fill:none;stroke:var(--verde);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.dt-fine b{font-size:20px}.dt-fine small{color:var(--cemento);margin-bottom:6px}
+.dt-foglio{position:absolute;left:0;right:0;bottom:0;z-index:3;animation:sale .4s var(--ease) both}
+@keyframes sale{from{transform:translateY(100%)}to{transform:none}}
+.dt-camera{top:70px;background:#0E1013;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 0 26px}
+.dt-mirino{width:82%;flex:1;margin-bottom:18px;border:2px solid rgba(255,255,255,.35);border-radius:16px;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#3A3F44,#121416)}
+.dt-carta{width:72%;background:#F4F1E8;border-radius:4px;padding:12px;transform:rotate(-4deg);box-shadow:0 14px 20px -8px rgba(0,0,0,.7);display:flex;flex-direction:column;gap:6px;color:var(--antracite)}
+.dt-carta b{font-size:11px;letter-spacing:.06em}.dt-carta span{font-size:11px;color:var(--cemento)}
+.dt-carta i{height:5px;border-radius:3px;background:#D8D2C2}.dt-carta i:nth-of-type(2){width:70%}
+.dt-carta em{font-style:normal;font-weight:800;font-size:12px;margin-top:4px}
+.dt-scatto{width:66px;height:66px;border-radius:50%;border:4px solid #fff;background:var(--giallo);cursor:pointer;flex:none}
+.dt-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.dt-flash.via{animation:flash .5s ease-out}
+@keyframes flash{0%{opacity:.95}100%{opacity:0}}
+.dt-sheet{background:#fff;border-radius:22px 22px 0 0;padding:20px 16px 22px;box-shadow:0 -20px 40px -10px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:12px}
+.dt-sheet>b{font-size:18px}
+.dt-campo{border:1.5px solid var(--malta);border-radius:12px;padding:12px;font-weight:600}
+.dt-due{display:flex;justify-content:space-between}.dt-due span{color:var(--cemento);font-weight:500}
+.dt-chips{display:flex;flex-direction:column;gap:8px}
+.dt-chips button{min-height:48px;border-radius:12px;border:1.5px solid var(--malta);background:#fff;font:700 15px Archivo,sans-serif;cursor:pointer;text-align:left;padding:0 14px}
+.dt-chips button:hover{border-color:var(--giallo)}
+.dt-toast{position:absolute;left:12px;right:12px;top:80px;z-index:5;background:var(--antracite);color:#fff;border-radius:14px;padding:12px 14px;font-size:13px;font-weight:600;transform:translateY(-10px) scale(.96);opacity:0;transition:transform .45s var(--molla),opacity .3s;pointer-events:none}
+.dt-toast.vis{transform:none;opacity:1}
+.dt-toast b{color:var(--giallo)}
+.demo-pc{background:#fff;border-radius:18px;border:1px solid var(--malta);box-shadow:0 50px 90px -50px rgba(27,31,35,.55);overflow:hidden;margin-top:46px}
+.dp-barra{height:40px;display:flex;align-items:center;gap:7px;padding:0 16px;background:#EFEDE7;border-bottom:1px solid var(--malta);font-size:13px;color:var(--cemento)}
+.dp-barra i{width:10px;height:10px;border-radius:50%;background:#D3CFC4}
+.dp-barra span{margin-left:12px;font-weight:600;color:var(--antracite)}
+.dp-barra em{margin-left:auto;font-style:normal;display:flex;align-items:center;gap:6px;font-weight:700;color:var(--verde)}
+.dp-barra em b{width:8px;height:8px;border-radius:50%;background:#3FB36B;animation:pulsa 2s infinite}
+.dp-corpo{padding:22px;display:flex;flex-direction:column;gap:18px}
+.dp-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.dp-tile{border:1px solid var(--malta);border-radius:14px;padding:14px;transition:background .5s,border-color .5s,transform .4s var(--molla)}
+.dp-tile b{display:block;font-size:30px;font-weight:900;font-variation-settings:"wdth" 120;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
+.dp-tile b small{font-size:16px;color:var(--cemento)}
+.dp-tile>span{display:block;font-size:13px;color:var(--cemento);margin-top:6px}
+.dp-tile.bump{background:#FFF6D6;border-color:var(--giallo);transform:scale(1.04)}
+.dp-extra{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#FFF6D6;border:1px solid #F0D98C;border-radius:14px;padding:12px 14px;animation:su .45s var(--ease) both}
+.dp-extra small{display:block;color:var(--cemento);font-size:13px}
+.dp-extra button{min-height:42px;padding:0 16px;border:0;border-radius:10px;background:var(--antracite);color:#fff;font:700 14px Archivo,sans-serif;cursor:pointer}
+.dp-extra.approvato{background:#EAF5EE;border-color:#9CCBAD}
+.dp-feed small{font-size:13px;font-weight:700;color:var(--cemento);text-transform:uppercase;letter-spacing:.05em}
+.dp-feed ul{list-style:none;margin:8px 0 0;padding:0}
+.dp-feed li{display:flex;gap:12px;padding:10px 0;border-top:1px solid #EEECE6;font-size:15px}
+.dp-feed li .t{color:var(--cemento);font-variant-numeric:tabular-nums;flex:none}
+.dp-feed li.nuovo{animation:entraFeed .6s var(--ease) both;background:linear-gradient(90deg,#FFF6D6,transparent 80%)}
+@keyframes entraFeed{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@media (max-width:900px){
+  .demo{padding:84px 0 72px}
+  .demo-grid{grid-template-columns:1fr;gap:20px}
+  .demo-col-tel{display:flex;flex-direction:column;align-items:center}
+  .demo-pc{order:-1;margin-top:0}
+  .dp-corpo{padding:12px;gap:10px}
+  .dp-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .dp-tile{padding:10px}
+  .dp-tile b{font-size:22px}
+  .dp-tile>span{font-size:12px;margin-top:3px}
+  .dp-feed{display:none}
+  .demo-tel{width:300px;height:600px}
+}
+
+.foglio ul{overflow:auto;min-height:0}
+.foglio a.mvoce{font-size:clamp(26px,7.4vw,40px);padding:8px 0}
+/* calcolatore del tempo */
+.calc{margin-top:88px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;background:var(--antracite);color:var(--calce);border-radius:28px;padding:52px;position:relative;overflow:hidden}
+.calc::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(242,194,48,.2),transparent 65%);pointer-events:none}
+.calc .demo-eti{background:var(--giallo);color:var(--antracite)}
+.calc-tit{font-size:clamp(28px,3.2vw,42px);font-weight:900;font-variation-settings:"wdth" 122;letter-spacing:-.02em;line-height:1.02;margin-bottom:14px}
+.calc-testo p{color:#BFC3C7;margin-bottom:26px}
+.calc-campo{display:block;margin-bottom:22px}
+.calc-campo span{display:flex;justify-content:space-between;font-weight:600;margin-bottom:10px}
+.calc-campo span b{color:var(--giallo);font-size:22px;font-variant-numeric:tabular-nums}
+.calc-campo input{width:100%;accent-color:var(--giallo);height:28px}
+.calc-ris{position:relative;z-index:1;background:var(--ferro);border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:18px}
+.calc-big{display:flex;align-items:flex-end;gap:14px}
+.calc-big b{font-size:clamp(72px,9vw,120px);font-weight:900;font-variation-settings:"wdth" 125;letter-spacing:-.04em;line-height:.85;color:var(--giallo);font-variant-numeric:tabular-nums}
+.calc-big span{font-size:18px;font-weight:700;line-height:1.2;padding-bottom:6px}
+.calc-dett{list-style:none;margin:0;padding:0;display:grid;gap:8px;color:#D5D8DB}
+.calc-dett b{color:#fff;font-variant-numeric:tabular-nums}
+.calc-ris small{color:#8E959B;font-size:13px}
+@media (max-width:900px){.calc{grid-template-columns:1fr;padding:28px 20px;gap:24px;margin-top:64px;border-radius:20px}.calc-ris{padding:22px}.calc-ris .btn{width:100%;text-align:center}}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -658,6 +833,7 @@ h2.split .w>span{display:inline-block}
   <div class="wrap">
     <a class="logo" href="#" aria-label="Livella, torna su"><img class="scuro-l" src="img/livella-logo.svg" alt="Livella" width="173" height="40"><img class="bianco" src="img/livella-logo-bianco.svg" alt="" width="173" height="40"></a>
     <nav aria-label="Principale">
+      <a class="link" href="#demo">Provala</a>
       <a class="link" href="#app">L’app</a>
       <a class="link" href="#funzioni">Funzioni</a>
       <a class="link" href="#prezzo">Prezzo</a>
@@ -670,6 +846,7 @@ h2.split .w>span{display:inline-block}
 
 <div class="foglio" id="foglio" aria-hidden="true">
   <ul>
+    <li><a class="mvoce" href="#demo">Provala qui</a></li>
     <li><a class="mvoce" href="#app">L’app</a></li>
     <li><a class="mvoce" href="#video">Video</a></li>
     <li><a class="mvoce" href="#funzioni">Funzioni</a></li>
@@ -689,10 +866,10 @@ h2.split .w>span{display:inline-block}
     <div class="hero-grid">
       <div>
         <h1><span class="riga"><span>Il tuo cantiere,</span></span><span class="riga"><span>sempre in bolla.</span></span></h1>
-        <p class="lead">Ore dei dipendenti, cantieri, foto, bolle e preventivi in un’unica app. Gli operai segnano tutto dal telefono, tu vedi tutto dall’ufficio. Niente più fogli ore e gruppi WhatsApp.</p>
+        <p class="lead">Smetti di ricopiare fogli ore e rincorrere bolle: gli operai segnano tutto dal telefono, tu in ufficio trovi tutto già in ordine. Meno sere sulle carte, più tempo per i cantieri.</p>
         <div class="azioni">
           <a class="btn btn-giallo" href="#contatti">Prova gratis per un mese</a>
-          <a class="btn btn-linea" href="#video">Guarda il video</a>
+          <a class="btn btn-linea" href="#demo">Provala qui in 30 secondi</a>
         </div>
         <p class="nota">Funziona su telefono, tablet e computer, senza installare nulla.</p>
       </div>
@@ -707,10 +884,11 @@ h2.split .w>span{display:inline-block}
   </div>
   <div class="livella-zona">
     <div class="wrap">
+      <div class="livella-3d" id="livella3d"><div class="livella-giro" id="livellaGiro">
       <div class="livella" id="livella" aria-hidden="true">
         <div class="righello"></div>
         <div class="fiala" id="fiala"><span class="tacca s"></span><span class="tacca d"></span><span class="bolla" id="bolla"></span></div>
-      </div>
+      </div></div><span class="livella-esito" aria-hidden="true">In bolla</span></div>
       <div class="livella-scritta"><span><span class="solo-mouse">Muovi il mouse sulla livella.</span><span class="solo-touch">Tocca la livella o inclina il telefono.</span></span><span><b>Primo mese gratuito</b>, senza impegno.</span></div>
     </div>
   </div>
@@ -725,6 +903,35 @@ h2.split .w>span{display:inline-block}
   </div>
 </div>
 
+<section class="progetto" id="progetto" aria-labelledby="progetto-t">
+  <div class="pg-palco">
+    <div class="wrap pg-wrap">
+      <div class="pg-testo">
+        <h2 id="progetto-t" class="big">Dal primo mattone all’ultima fattura.</h2>
+        <ol class="pg-fasi" id="pgFasi">
+          <li class="on"><span>01</span>Il progetto</li>
+          <li><span>02</span>Il cantiere</li>
+          <li><span>03</span>Tutto in bolla, in ufficio</li>
+        </ol>
+        <p class="pg-nota" id="pgNota">Ore, materiali, foto, bolle ed extra arrivano dal cantiere già ordinati. Tu non ricopi niente.</p>
+      </div>
+      <div class="pg-disegno"><svg class="pg-svg" viewBox="0 0 1000 580" role="img" aria-label="Disegno di una casa in costruzione: prima il progetto, poi i mattoni, infine le finestre accese con la schermata di Livella">
+  <defs><clipPath id="pgClip"><rect x="561" y="291" width="158" height="108" rx="2"/></clipPath></defs>
+  <g class="pg-mattoni"><rect class="mt" data-r="0" x="251.5" y="476.5" width="47" height="22" rx="2"/><rect class="mt" data-r="0" x="301.5" y="476.5" width="47" height="22" rx="2"/><rect class="mt" data-r="0" x="351.5" y="476.5" width="47" height="22" rx="2"/><rect class="mt" data-r="0" x="401.5" y="476.5" width="47" height="22" rx="2"/><rect class="mt" data-r="0" x="451.5" y="476.5" width="47" height="22" rx="2"/><rect class="mt" data-r="0" x="501.5" y="476.5" width="47" height="22" rx="2"/><rect class="mt" data-r="0" x="551.5" y="476.5" width="47" height="22" rx="2"/><rect class="mt" data-r="0" x="601.5" y="476.5" width="47" height="22" rx="2"/><rect class="mt" data-r="0" x="651.5" y="476.5" width="47" height="22" rx="2"/><rect class="mt" data-r="0" x="701.5" y="476.5" width="47" height="22" rx="2"/><rect class="mt" data-r="1" x="251.5" y="451.5" width="22" height="22" rx="2"/><rect class="mt" data-r="1" x="276.5" y="451.5" width="47" height="22" rx="2"/><rect class="mt" data-r="1" x="326.5" y="451.5" width="47" height="22" rx="2"/><rect class="mt" data-r="1" x="376.5" y="451.5" width="47" height="22" rx="2"/><rect class="mt" data-r="1" x="426.5" y="451.5" width="47" height="22" rx="2"/><rect class="mt" data-r="1" x="476.5" y="451.5" width="47" height="22" rx="2"/><rect class="mt" data-r="1" x="526.5" y="451.5" width="47" height="22" rx="2"/><rect class="mt" data-r="1" x="576.5" y="451.5" width="47" height="22" rx="2"/><rect class="mt" data-r="1" x="626.5" y="451.5" width="47" height="22" rx="2"/><rect class="mt" data-r="1" x="676.5" y="451.5" width="47" height="22" rx="2"/><rect class="mt" data-r="1" x="726.5" y="451.5" width="22" height="22" rx="2"/><rect class="mt" data-r="2" x="251.5" y="426.5" width="47" height="22" rx="2"/><rect class="mt" data-r="2" x="301.5" y="426.5" width="47" height="22" rx="2"/><rect class="mt" data-r="2" x="351.5" y="426.5" width="47" height="22" rx="2"/><rect class="mt" data-r="2" x="401.5" y="426.5" width="47" height="22" rx="2"/><rect class="mt" data-r="2" x="451.5" y="426.5" width="47" height="22" rx="2"/><rect class="mt" data-r="2" x="501.5" y="426.5" width="47" height="22" rx="2"/><rect class="mt" data-r="2" x="551.5" y="426.5" width="47" height="22" rx="2"/><rect class="mt" data-r="2" x="601.5" y="426.5" width="47" height="22" rx="2"/><rect class="mt" data-r="2" x="651.5" y="426.5" width="47" height="22" rx="2"/><rect class="mt" data-r="2" x="701.5" y="426.5" width="47" height="22" rx="2"/><rect class="mt" data-r="3" x="251.5" y="401.5" width="22" height="22" rx="2"/><rect class="mt" data-r="3" x="276.5" y="401.5" width="47" height="22" rx="2"/><rect class="mt" data-r="3" x="326.5" y="401.5" width="47" height="22" rx="2"/><rect class="mt" data-r="3" x="376.5" y="401.5" width="47" height="22" rx="2"/><rect class="mt" data-r="3" x="426.5" y="401.5" width="47" height="22" rx="2"/><rect class="mt" data-r="3" x="476.5" y="401.5" width="47" height="22" rx="2"/><rect class="mt" data-r="3" x="526.5" y="401.5" width="47" height="22" rx="2"/><rect class="mt" data-r="3" x="576.5" y="401.5" width="47" height="22" rx="2"/><rect class="mt" data-r="3" x="626.5" y="401.5" width="47" height="22" rx="2"/><rect class="mt" data-r="3" x="676.5" y="401.5" width="47" height="22" rx="2"/><rect class="mt" data-r="3" x="726.5" y="401.5" width="22" height="22" rx="2"/><rect class="mt" data-r="4" x="251.5" y="376.5" width="47" height="22" rx="2"/><rect class="mt" data-r="4" x="301.5" y="376.5" width="47" height="22" rx="2"/><rect class="mt" data-r="4" x="351.5" y="376.5" width="47" height="22" rx="2"/><rect class="mt" data-r="4" x="401.5" y="376.5" width="47" height="22" rx="2"/><rect class="mt" data-r="4" x="451.5" y="376.5" width="47" height="22" rx="2"/><rect class="mt" data-r="4" x="501.5" y="376.5" width="47" height="22" rx="2"/><rect class="mt" data-r="4" x="551.5" y="376.5" width="47" height="22" rx="2"/><rect class="mt" data-r="4" x="601.5" y="376.5" width="47" height="22" rx="2"/><rect class="mt" data-r="4" x="651.5" y="376.5" width="47" height="22" rx="2"/><rect class="mt" data-r="4" x="701.5" y="376.5" width="47" height="22" rx="2"/><rect class="mt" data-r="5" x="251.5" y="351.5" width="22" height="22" rx="2"/><rect class="mt" data-r="5" x="276.5" y="351.5" width="47" height="22" rx="2"/><rect class="mt" data-r="5" x="326.5" y="351.5" width="47" height="22" rx="2"/><rect class="mt" data-r="5" x="376.5" y="351.5" width="47" height="22" rx="2"/><rect class="mt" data-r="5" x="426.5" y="351.5" width="47" height="22" rx="2"/><rect class="mt" data-r="5" x="476.5" y="351.5" width="47" height="22" rx="2"/><rect class="mt" data-r="5" x="526.5" y="351.5" width="47" height="22" rx="2"/><rect class="mt" data-r="5" x="576.5" y="351.5" width="47" height="22" rx="2"/><rect class="mt" data-r="5" x="626.5" y="351.5" width="47" height="22" rx="2"/><rect class="mt" data-r="5" x="676.5" y="351.5" width="47" height="22" rx="2"/><rect class="mt" data-r="5" x="726.5" y="351.5" width="22" height="22" rx="2"/><rect class="mt" data-r="6" x="251.5" y="326.5" width="47" height="22" rx="2"/><rect class="mt" data-r="6" x="301.5" y="326.5" width="47" height="22" rx="2"/><rect class="mt" data-r="6" x="351.5" y="326.5" width="47" height="22" rx="2"/><rect class="mt" data-r="6" x="401.5" y="326.5" width="47" height="22" rx="2"/><rect class="mt" data-r="6" x="451.5" y="326.5" width="47" height="22" rx="2"/><rect class="mt" data-r="6" x="501.5" y="326.5" width="47" height="22" rx="2"/><rect class="mt" data-r="6" x="551.5" y="326.5" width="47" height="22" rx="2"/><rect class="mt" data-r="6" x="601.5" y="326.5" width="47" height="22" rx="2"/><rect class="mt" data-r="6" x="651.5" y="326.5" width="47" height="22" rx="2"/><rect class="mt" data-r="6" x="701.5" y="326.5" width="47" height="22" rx="2"/><rect class="mt" data-r="7" x="251.5" y="301.5" width="22" height="22" rx="2"/><rect class="mt" data-r="7" x="276.5" y="301.5" width="47" height="22" rx="2"/><rect class="mt" data-r="7" x="326.5" y="301.5" width="47" height="22" rx="2"/><rect class="mt" data-r="7" x="376.5" y="301.5" width="47" height="22" rx="2"/><rect class="mt" data-r="7" x="426.5" y="301.5" width="47" height="22" rx="2"/><rect class="mt" data-r="7" x="476.5" y="301.5" width="47" height="22" rx="2"/><rect class="mt" data-r="7" x="526.5" y="301.5" width="47" height="22" rx="2"/><rect class="mt" data-r="7" x="576.5" y="301.5" width="47" height="22" rx="2"/><rect class="mt" data-r="7" x="626.5" y="301.5" width="47" height="22" rx="2"/><rect class="mt" data-r="7" x="676.5" y="301.5" width="47" height="22" rx="2"/><rect class="mt" data-r="7" x="726.5" y="301.5" width="22" height="22" rx="2"/><rect class="mt" data-r="8" x="251.5" y="276.5" width="47" height="22" rx="2"/><rect class="mt" data-r="8" x="301.5" y="276.5" width="47" height="22" rx="2"/><rect class="mt" data-r="8" x="351.5" y="276.5" width="47" height="22" rx="2"/><rect class="mt" data-r="8" x="401.5" y="276.5" width="47" height="22" rx="2"/><rect class="mt" data-r="8" x="451.5" y="276.5" width="47" height="22" rx="2"/><rect class="mt" data-r="8" x="501.5" y="276.5" width="47" height="22" rx="2"/><rect class="mt" data-r="8" x="551.5" y="276.5" width="47" height="22" rx="2"/><rect class="mt" data-r="8" x="601.5" y="276.5" width="47" height="22" rx="2"/><rect class="mt" data-r="8" x="651.5" y="276.5" width="47" height="22" rx="2"/><rect class="mt" data-r="8" x="701.5" y="276.5" width="47" height="22" rx="2"/><rect class="mt" data-r="9" x="251.5" y="251.5" width="22" height="22" rx="2"/><rect class="mt" data-r="9" x="276.5" y="251.5" width="47" height="22" rx="2"/><rect class="mt" data-r="9" x="326.5" y="251.5" width="47" height="22" rx="2"/><rect class="mt" data-r="9" x="376.5" y="251.5" width="47" height="22" rx="2"/><rect class="mt" data-r="9" x="426.5" y="251.5" width="47" height="22" rx="2"/><rect class="mt" data-r="9" x="476.5" y="251.5" width="47" height="22" rx="2"/><rect class="mt" data-r="9" x="526.5" y="251.5" width="47" height="22" rx="2"/><rect class="mt" data-r="9" x="576.5" y="251.5" width="47" height="22" rx="2"/><rect class="mt" data-r="9" x="626.5" y="251.5" width="47" height="22" rx="2"/><rect class="mt" data-r="9" x="676.5" y="251.5" width="47" height="22" rx="2"/><rect class="mt" data-r="9" x="726.5" y="251.5" width="22" height="22" rx="2"/></g>
+  <path class="pg-tetto" d="M232 250 L500 116 L768 250 Z"/>
+  <rect class="pg-vetro" id="pgV1" x="296" y="301" width="108" height="78" rx="2"/>
+  <rect class="pg-vetro" x="441" y="411" width="78" height="88" rx="2"/>
+  <rect class="pg-vetro" x="561" y="291" width="158" height="108" rx="2"/>
+  <image class="pg-shot" id="pgShot" href="img/oggi.webp" x="561" y="291" width="158" height="108" preserveAspectRatio="xMinYMin slice" clip-path="url(#pgClip)"/>
+  <g class="pg-linee"><path class="ln" d="M40 500 H960" pathLength="1" style="--k:0"/><path class="ln" d="M250 500 V250 H750 V500" pathLength="1" style="--k:1"/><path class="ln" d="M225 252 L500 110 L775 252" pathLength="1" style="--k:2"/><path class="ln" d="M295 300 H405 V380 H295 Z" pathLength="1" style="--k:3"/><path class="ln" d="M560 290 H720 V400 H560 Z" pathLength="1" style="--k:4"/><path class="ln" d="M440 500 V410 H520 V500" pathLength="1" style="--k:5"/><path class="ln" d="M120 500 V70" pathLength="1" style="--k:6"/><path class="ln" d="M135 500 V70" pathLength="1" style="--k:7"/><path class="ln" d="M120 470 L135 440 L120 410 L135 380 L120 350 L135 320 L120 290 L135 260 L120 230 L135 200 L120 170 L135 140 L120 110 L135 80" pathLength="1" style="--k:8"/><path class="ln" d="M80 70 H470" pathLength="1" style="--k:9"/><path class="ln" d="M80 85 H470" pathLength="1" style="--k:10"/><path class="ln" d="M127 70 L127 40 L470 70" pathLength="1" style="--k:11"/><path class="ln" d="M127 40 L80 70" pathLength="1" style="--k:12"/><path class="ln" d="M250 535 H750" pathLength="1" style="--k:13"/><path class="ln" d="M250 527 V543" pathLength="1" style="--k:14"/><path class="ln" d="M750 527 V543" pathLength="1" style="--k:15"/><path class="ln" d="M815 110 V500" pathLength="1" style="--k:16"/><path class="ln" d="M807 110 H823" pathLength="1" style="--k:17"/><path class="ln" d="M807 500 H823" pathLength="1" style="--k:18"/></g>
+  <g class="pg-gancio" id="pgGancio"><path class="ln2" d="M440 85 V160"/><rect class="mt" x="415" y="160" width="50" height="22" rx="2"/></g>
+  <text class="pg-q" x="500" y="562" text-anchor="middle">12,40 m</text>
+  <text class="pg-q" x="836" y="310">7,80 m</text>
+</svg></div>
+    </div>
+  </div>
+</section>
+
 <section class="scuro problemi" aria-labelledby="problemi-t">
   <div class="wrap">
     <h2 id="problemi-t" class="big rv" style="margin-bottom:56px;max-width:14em">Quello che oggi ti porta via tempo in ufficio.</h2>
@@ -732,6 +939,99 @@ h2.split .w>span{display:inline-block}
       <div class="rv" style="--d:.05s"><span class="prima rv">Fogli ore persi</span><h3>Le ore arrivano a fine mese, scritte a mano.</h3><p>Con Livella ogni dipendente segna inizio, fine e lavoro fatto dal telefono, sul cantiere giusto.</p></div>
       <div class="rv" style="--d:.15s"><span class="prima rv">Foto e bolle sparse</span><h3>Nella galleria di qualcuno, o in tasca.</h3><p>Qui finiscono nella scheda del cantiere, con data e autore.</p></div>
       <div class="rv" style="--d:.25s"><span class="prima rv">Margini a sensazione</span><h3>Sai quanto ti è costato solo dopo.</h3><p>Ore, materiali, spese ed extra di ogni cantiere in un posto solo, prima di fatturare.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="demo" id="demo" aria-labelledby="demo-t">
+  <div class="wrap">
+    <div class="demo-testa">
+      <span class="demo-eti">Prova qui, senza registrarti</span>
+      <h2 id="demo-t" class="big rv">Usa Livella per 30 secondi.</h2>
+      <p class="lead rv" style="--d:.1s">Sei Marco, in cantiere. Tocca il telefono e guarda cosa succede in ufficio.</p>
+    </div>
+    <div class="demo-grid">
+      <div class="demo-col-tel">
+        <p class="demo-guida" id="demoGuida" aria-live="polite"><span class="n" id="demoPasso">1</span><span id="demoGuidaT">Tocca <b>Inizia turno</b></span></p>
+        <div class="demo-tel" id="demoTel">
+          <div class="dt-testa"><span class="dt-logo"><i></i></span><b>Livella</b><span class="dt-pill">La mia giornata</span></div>
+          <div class="dt-corpo">
+            <div class="dt-ciao"><b>Ciao Marco</b><small>lunedì 30 novembre</small></div>
+            <div class="dt-cant" id="dtCant">
+              <small id="dtStato">Cantiere di oggi</small>
+              <b>Ristrutturazione appartamento Bassi</b>
+              <span>Via Washington 18</span>
+              <div class="dt-timer" id="dtTimer" hidden><span id="dtOre">0 h 00</span><em>in turno</em></div>
+            </div>
+            <button type="button" class="dt-btn dt-giallo" id="dtInizia">Inizia turno</button>
+            <div class="dt-azioni" id="dtAzioni" hidden>
+              <button type="button" class="dt-btn dt-linea" id="dtBolla"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Foto bolla</button>
+              <button type="button" class="dt-btn dt-linea" id="dtExtra"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Lavoro extra</button>
+              <button type="button" class="dt-btn dt-scuro" id="dtChiudi">Chiudi turno</button>
+            </div>
+            <div class="dt-fine" id="dtFine" hidden>
+              <span class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+              <b>Turno chiuso: 8,0 h</b>
+              <small id="dtFineT">Le ore sono già nel riepilogo del mese.</small>
+              <button type="button" class="dt-btn dt-linea" id="dtRifai">Ricomincia la prova</button>
+            </div>
+          </div>
+          <!-- fotocamera -->
+          <div class="dt-foglio dt-camera" id="dtCamera" hidden>
+            <div class="dt-mirino"><div class="dt-carta"><b>BOLLA DI CONSEGNA</b><span>N. 1187 · Edilmarket</span><i></i><i></i><i></i><em>Totale 412,50 €</em></div></div>
+            <button type="button" class="dt-scatto" id="dtScatta" aria-label="Scatta la foto"></button>
+            <span class="dt-flash" id="dtFlash"></span>
+          </div>
+          <!-- extra -->
+          <div class="dt-foglio dt-sheet" id="dtSheetExtra" hidden>
+            <b>Lavoro extra</b>
+            <div class="dt-campo">Spostare 2 prese in cucina</div>
+            <div class="dt-campo dt-due"><span>Importo</span><b>120,00 €</b></div>
+            <button type="button" class="dt-btn dt-giallo" id="dtInviaExtra">Invia all’ufficio</button>
+          </div>
+          <!-- chiusura -->
+          <div class="dt-foglio dt-sheet" id="dtSheetChiudi" hidden>
+            <b>Cosa hai fatto oggi?</b>
+            <div class="dt-chips" id="dtChips"><button type="button">Demolizioni</button><button type="button">Muratura</button><button type="button">Posa piastrelle</button></div>
+          </div>
+          <div class="dt-toast" id="dtToast"></div>
+        </div>
+      </div>
+      <div class="demo-pc" id="demoPc">
+        <div class="dp-barra"><i></i><i></i><i></i><span>Ufficio · Oggi in azienda</span><em id="dpLive"><b></b>in diretta</em></div>
+        <div class="dp-corpo">
+          <div class="dp-tiles">
+            <div class="dp-tile" id="dpLavoro"><b><span id="dpLavoroN">5</span><small>/6</small></b><span>Al lavoro adesso</span></div>
+            <div class="dp-tile" id="dpOreT"><b id="dpOre">43,2 h</b><span>Ore lavorate oggi</span></div>
+            <div class="dp-tile" id="dpBolleT"><b id="dpBolle">1</b><span>Bolle da controllare</span></div>
+            <div class="dp-tile" id="dpExtraT"><b id="dpExtra">0 €</b><span>Extra da approvare</span></div>
+          </div>
+          <div class="dp-extra" id="dpExtraRiga" hidden><span><b>Spostare 2 prese in cucina</b><small>Marco · Cantiere Bassi · 120,00 €</small></span><button type="button" id="dpApprova">Approva</button></div>
+          <div class="dp-feed"><small>Attività di oggi</small><ul id="dpFeed">
+            <li><span class="t">07:30</span><span><b>Ahmed</b> ha iniziato il turno · Bassi</span></li>
+            <li><span class="t">07:30</span><span><b>Giorgio</b> ha iniziato il turno · Via Verdi 12</span></li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+    <div class="calc rv" id="calc">
+      <div class="calc-testo">
+        <span class="demo-eti">Il tempo è la cosa che ti manca di più</span>
+        <h3 class="calc-tit">Quanto tempo ti costa oggi la carta?</h3>
+        <p>Muovi i due cursori con i numeri della tua impresa. Il conto lo fai tu: questo è il tempo che oggi passi a ricopiare fogli ore, cercare bolle e foto e rincorrere gli extra. Con Livella questi dati arrivano dal cantiere già al loro posto.</p>
+        <label class="calc-campo"><span>Operai in cantiere <b id="calcOpV">6</b></span><input type="range" id="calcOp" min="1" max="40" value="6"></label>
+        <label class="calc-campo"><span>Minuti al giorno su ore, bolle, foto ed extra <b id="calcMinV">60</b></span><input type="range" id="calcMin" min="10" max="240" step="5" value="60"></label>
+      </div>
+      <div class="calc-ris" aria-live="polite">
+        <div class="calc-big"><b id="calcAnno">220</b><span>ore all’anno<br>in ufficio</span></div>
+        <ul class="calc-dett">
+          <li><b id="calcGiorni">27,5</b> giornate di lavoro da 8 ore</li>
+          <li><b id="calcMese">21</b> ore ogni mese</li>
+          <li><b id="calcRighe">126</b> turni al mese da ricopiare a mano</li>
+        </ul>
+        <a class="btn btn-giallo calamita" href="#contatti">Riprenditi questo tempo: prova gratis un mese</a>
+        <small>Calcolo: minuti al giorno × 220 giorni lavorativi. Turni: operai × 21 giorni.</small>
+      </div>
     </div>
   </div>
 </section>
@@ -1118,13 +1418,19 @@ v.addEventListener('play',function(){b.classList.add('va');v.controls=true});})(
   const livella = document.getElementById('livella');
   const fiala = document.getElementById('fiala');
   const bolla = document.getElementById('bolla');
+  const giro = document.getElementById('livellaGiro'), l3d = document.getElementById('livella3d');
   let x = 0, v = 0, target = 0, tocco = false, ultimaInclin = 0;
   const limite = () => Math.max(0, fiala.clientWidth / 2 - bolla.offsetWidth / 2 - 6);
   function frame(){
     v = (v + (target - x) * 0.06) * 0.84;
     x += v;
-    bolla.style.transform = 'translateX(' + x.toFixed(2) + 'px)';
-    fiala.classList.toggle('in-bolla', Math.abs(x) < 4 && Math.abs(v) < .3);
+    const sq = Math.min(.35, Math.abs(v) * .045);
+    bolla.style.transform = 'translateX(' + x.toFixed(2) + 'px) scale(' + (1 + sq).toFixed(3) + ',' + (1 - sq * .6).toFixed(3) + ')';
+    const lim = limite() || 1;
+    if (giro) giro.style.transform = 'rotate(' + (-x / lim * 2.6).toFixed(3) + 'deg)';
+    const inB = Math.abs(x) < 4 && Math.abs(v) < .3;
+    fiala.classList.toggle('in-bolla', inB);
+    if (l3d) l3d.classList.toggle('in-bolla-ok', inB);
     requestAnimationFrame(frame);
   }
   if (!anim) fiala.classList.add('in-bolla');
@@ -1132,7 +1438,7 @@ v.addEventListener('play',function(){b.classList.add('va');v.controls=true});})(
     x = target = -limite();
     setTimeout(() => { target = 0; }, 800);
     requestAnimationFrame(frame);
-    const zona = livella.parentElement;
+    const zona = livella.closest('.livella-zona');
     const segui = e => {
       const r = livella.getBoundingClientRect();
       const rel = ((e.clientX - r.left) / r.width - 0.5) * 2;
@@ -1447,6 +1753,195 @@ v.addEventListener('play',function(){b.classList.add('va');v.controls=true});})(
       addEventListener('resize', chiedi);
       disegna();
     }
+  }
+}
+</script>
+<script>
+/* ===== seconda tornata di effetti ===== */
+{
+  const anim = document.documentElement.classList.contains('js-anim');
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const $ = id => document.getElementById(id);
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const virgola = (n, d = 1) => n.toFixed(d).replace('.', ',');
+
+  /* livella 3D: segue il mouse in profondità */
+  const l3 = $('livella3d');
+  if (anim && l3 && fine) {
+    const zona = l3.parentElement;
+    zona.addEventListener('pointermove', e => {
+      const r = l3.getBoundingClientRect();
+      const py = clamp((e.clientY - r.top) / r.height - .5, -1.5, 1.5);
+      const px = clamp((e.clientX - r.left) / r.width - .5, -.5, .5);
+      l3.style.transform = 'rotateX(' + (-py * 14).toFixed(2) + 'deg) rotateY(' + (px * 8).toFixed(2) + 'deg)';
+    });
+    zona.addEventListener('pointerleave', () => { l3.style.transform = ''; });
+    l3.style.transition = 'transform .5s cubic-bezier(.2,.8,.2,1)';
+  }
+
+  /* puntatore a bolla */
+  if (anim && fine) {
+    const c = document.createElement('div');
+    c.className = 'cursore'; c.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(c);
+    let mx = -100, my = -100, cx = -100, cy = -100;
+    addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; c.classList.add('vis'); const t = e.target.closest && e.target.closest('a,button,summary,input,.livella'); c.classList.toggle('su', !!t); }, {passive: true});
+    document.addEventListener('pointerleave', () => c.classList.remove('vis'));
+    (function giro(){ cx += (mx - cx) * .2; cy += (my - cy) * .2; c.style.transform = 'translate(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px)'; requestAnimationFrame(giro); })();
+  }
+
+  /* dal progetto al cantiere */
+  const pg = $('progetto');
+  if (pg) {
+    const svg = pg.querySelector('.pg-svg');
+    const linee = [...pg.querySelectorAll('.pg-linee .ln')];
+    const mattoni = [...pg.querySelectorAll('.pg-mattoni .mt')];
+    const tetto = pg.querySelector('.pg-tetto'), gancio = $('pgGancio');
+    const fasi = [...pg.querySelectorAll('#pgFasi li')];
+    if (!anim) { svg.classList.add('accesa'); fasi.forEach(f => f.classList.add('on')); }
+    else {
+      mattoni.forEach((m, i) => { m.dataset.k = i; m.style.transformBox = 'fill-box'; m.style.transformOrigin = 'center'; });
+      let tick = false;
+      function disegna(){
+        tick = false;
+        const r = pg.getBoundingClientRect();
+        const p = clamp(-r.top / (r.height - innerHeight), 0, 1);
+        const f = p < .3 ? 0 : p < .68 ? 1 : 2;
+        fasi.forEach((li, i) => li.classList.toggle('on', i <= f));
+        const n = linee.length;
+        linee.forEach((l, k) => { const o = 1 - clamp((p / .3 - k / n * .55) / .45, 0, 1); l.style.setProperty('--o', o.toFixed(3)); });
+        mattoni.forEach(m => {
+          const row = +m.dataset.r, k = +m.dataset.k;
+          const a = clamp((p - .3 - row * .028 - (k % 7) * .002) / .05, 0, 1);
+          m.style.opacity = a;
+          m.style.transform = 'translateY(' + ((1 - a) * -46).toFixed(1) + 'px) scale(' + (.7 + .3 * a).toFixed(3) + ')';
+        });
+        tetto.style.opacity = clamp((p - .6) / .06, 0, 1);
+        const g = clamp((p - .3) / .34, 0, 1);
+        gancio.style.opacity = p > .28 && p < .66 ? 1 : 0;
+        gancio.style.transform = 'translate(' + (-140 + 260 * g).toFixed(1) + 'px,' + (60 * Math.sin(g * Math.PI * 3)).toFixed(1) + 'px)';
+        svg.classList.toggle('accesa', p > .7);
+      }
+      const chiedi = () => { if (!tick) { tick = true; requestAnimationFrame(disegna); } };
+      addEventListener('scroll', chiedi, {passive: true}); addEventListener('resize', chiedi); disegna();
+    }
+  }
+
+  /* demo da toccare */
+  const tel = $('demoTel');
+  if (tel) {
+    const el = {
+      inizia: $('dtInizia'), azioni: $('dtAzioni'), bolla: $('dtBolla'), extra: $('dtExtra'), chiudi: $('dtChiudi'),
+      cant: $('dtCant'), stato: $('dtStato'), timer: $('dtTimer'), ore: $('dtOre'), fine: $('dtFine'), rifai: $('dtRifai'),
+      camera: $('dtCamera'), scatta: $('dtScatta'), flash: $('dtFlash'), sExtra: $('dtSheetExtra'), invia: $('dtInviaExtra'),
+      sChiudi: $('dtSheetChiudi'), chips: $('dtChips'), toast: $('dtToast'),
+      guidaN: $('demoPasso'), guidaT: $('demoGuidaT'),
+      lavN: $('dpLavoroN'), oreU: $('dpOre'), bolleU: $('dpBolle'), extraU: $('dpExtra'), extraRiga: $('dpExtraRiga'), approva: $('dpApprova'), feed: $('dpFeed'),
+      tLav: $('dpLavoro'), tOre: $('dpOreT'), tBolle: $('dpBolleT'), tExtra: $('dpExtraT')
+    };
+    const feed0 = el.feed.innerHTML;
+    let st, t0 = 0, oreMarco = 0, raf = 0, toastT = 0;
+    const BASE = 43.2;
+    function bump(t){ t.classList.remove('bump'); void t.offsetWidth; t.classList.add('bump'); setTimeout(() => t.classList.remove('bump'), 900); }
+    function voce(ora, html){ const li = document.createElement('li'); li.className = 'nuovo'; li.innerHTML = '<span class="t">' + ora + '</span><span>' + html + '</span>'; el.feed.prepend(li); while (el.feed.children.length > 4) el.feed.lastElementChild.remove(); }
+    function toast(html){ el.toast.innerHTML = html; el.toast.classList.add('vis'); clearTimeout(toastT); toastT = setTimeout(() => el.toast.classList.remove('vis'), 2600); }
+    function fmtOre(h){ const hh = Math.floor(h), mm = Math.floor((h - hh) * 60); return hh + ' h ' + String(mm).padStart(2, '0'); }
+    function guida(){
+      const passi = [['Tocca <b>Inizia turno</b>', el.inizia], ['Fotografa la <b>bolla</b> del materiale', el.bolla], ['Segna un <b>lavoro extra</b>', el.extra], ['Ora <b>chiudi il turno</b>', el.chiudi]];
+      let i = !st.turno ? 0 : !st.bolla ? 1 : !st.extra ? 2 : 3;
+      if (st.chiuso) i = 4;
+      document.querySelectorAll('#demoTel .prossimo').forEach(b => b.classList.remove('prossimo'));
+      if (i < 4) { el.guidaN.textContent = i + 1; el.guidaT.innerHTML = passi[i][0]; passi[i][1].classList.add('prossimo'); }
+      else { el.guidaN.textContent = '✓'; el.guidaT.innerHTML = 'Fatto. In ufficio <b>non hai ricopiato niente</b>.'; }
+    }
+    function oreGiro(){
+      if (!st.turno || st.chiuso) return;
+      oreMarco = Math.min(8, (performance.now() - t0) / 1000 * .3);
+      el.ore.textContent = fmtOre(oreMarco);
+      el.oreU.textContent = virgola(BASE + oreMarco) + ' h';
+      raf = requestAnimationFrame(oreGiro);
+    }
+    function reset(){
+      cancelAnimationFrame(raf);
+      st = {turno: false, bolla: false, extra: false, chiuso: false};
+      oreMarco = 0;
+      el.inizia.hidden = false; el.azioni.hidden = true; el.fine.hidden = true; el.timer.hidden = true;
+      [el.camera, el.sExtra, el.sChiudi].forEach(x => x.hidden = true);
+      el.cant.classList.remove('attivo'); el.stato.textContent = 'Cantiere di oggi';
+      [el.bolla, el.extra].forEach(b => { b.classList.remove('fatto'); b.disabled = false; });
+      el.lavN.textContent = '5'; el.oreU.textContent = virgola(BASE) + ' h'; el.bolleU.textContent = '1'; el.extraU.textContent = '0 €';
+      el.extraRiga.hidden = true; el.extraRiga.classList.remove('approvato'); el.approva.hidden = false;
+      el.extraRiga.querySelector('small').textContent = 'Marco · Cantiere Bassi · 120,00 €';
+      el.feed.innerHTML = feed0;
+      guida();
+    }
+    el.inizia.addEventListener('click', () => {
+      st.turno = true; t0 = performance.now();
+      el.inizia.hidden = true; el.azioni.hidden = false; el.timer.hidden = false;
+      el.cant.classList.add('attivo'); el.stato.textContent = 'Sei al lavoro dalle 07:58';
+      el.lavN.textContent = '6'; bump(el.tLav); voce('07:58', '<b>Marco</b> ha iniziato il turno · Bassi');
+      toast('In ufficio: <b>Marco è al lavoro</b>, nessuna telefonata');
+      oreGiro(); guida();
+    });
+    el.bolla.addEventListener('click', () => { el.camera.hidden = false; });
+    el.scatta.addEventListener('click', () => {
+      el.flash.classList.remove('via'); void el.flash.offsetWidth; el.flash.classList.add('via');
+      setTimeout(() => {
+        el.camera.hidden = true; st.bolla = true; el.bolla.classList.add('fatto'); el.bolla.disabled = true;
+        el.bolleU.textContent = '2'; bump(el.tBolle); voce('10:40', '<b>Marco</b> ha caricato la bolla 1187 · Edilmarket · 412,50 €');
+        toast('La bolla è già <b>sul cantiere giusto</b>, niente carta persa'); guida();
+      }, 420);
+    });
+    el.extra.addEventListener('click', () => { el.sExtra.hidden = false; });
+    el.invia.addEventListener('click', () => {
+      el.sExtra.hidden = true; st.extra = true; el.extra.classList.add('fatto'); el.extra.disabled = true;
+      el.extraU.textContent = '120 €'; bump(el.tExtra); el.extraRiga.hidden = false;
+      voce('14:15', '<b>Marco</b> ha segnato un extra · Spostare 2 prese · 120 €');
+      toast('L’extra è <b>in lista</b>: non lo dimentichi in fattura'); guida();
+    });
+    el.approva.addEventListener('click', () => {
+      el.extraRiga.classList.add('approvato'); el.approva.hidden = true;
+      el.extraRiga.querySelector('small').textContent = 'Approvato · finisce nel conto del cliente';
+      el.extraU.textContent = '0 €'; bump(el.tExtra); voce('14:20', '<b>Tu</b> hai approvato l’extra da 120 €');
+    });
+    el.chiudi.addEventListener('click', () => { el.sChiudi.hidden = false; });
+    el.chips.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      el.sChiudi.hidden = true; st.chiuso = true; cancelAnimationFrame(raf);
+      oreMarco = 8; el.oreU.textContent = virgola(BASE + 8) + ' h'; bump(el.tOre);
+      el.lavN.textContent = '5'; bump(el.tLav);
+      el.azioni.hidden = true; el.timer.hidden = true; el.fine.hidden = false;
+      el.cant.classList.remove('attivo'); el.stato.textContent = 'Turno chiuso alle 17:00';
+      voce('17:00', '<b>Marco</b> ha chiuso il turno · 8,0 h · ' + b.textContent);
+      toast('Le ore sono già <b>nel riepilogo del mese</b> per il consulente'); guida();
+    }));
+    el.rifai.addEventListener('click', reset);
+    reset();
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => document.body.classList.toggle('in-demo', es[0].isIntersecting), {threshold: .15}).observe(document.querySelector('.demo-grid'));
+  }
+
+  /* calcolatore del tempo */
+  const op = $('calcOp'), min = $('calcMin');
+  if (op && min) {
+    let mostrato = 0;
+    function conta(){
+      const m = +min.value, o = +op.value;
+      $('calcOpV').textContent = o; $('calcMinV').textContent = m;
+      const anno = m * 220 / 60;
+      $('calcGiorni').textContent = virgola(anno / 8);
+      $('calcMese').textContent = virgola(m * 21 / 60);
+      $('calcRighe').textContent = o * 21;
+      const big = $('calcAnno'), da = mostrato, t0 = performance.now();
+      mostrato = anno;
+      if (!anim) { big.textContent = Math.round(anno); return; }
+      const passo = t => { const k = Math.min(1, (t - t0) / 450); big.textContent = Math.round(da + (anno - da) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(passo); };
+      requestAnimationFrame(passo);
+    }
+    op.addEventListener('input', conta); min.addEventListener('input', conta);
+    if (anim && 'IntersectionObserver' in window) {
+      $('calcAnno').textContent = '0';
+      const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); conta(); } }, {threshold: .4});
+      io.observe($('calc'));
+    } else conta();
   }
 }
 </script>
