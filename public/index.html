@@ -1288,7 +1288,7 @@ v.addEventListener('play',function(){b.classList.add('va');v.controls=true});})(
     <div class="prezzo-box rv" id="prezzo-box">
       <div>
         <h2 id="prezzo-t" class="big" style="font-size:clamp(28px,3vw,38px);margin-bottom:22px">Un prezzo, tutto incluso.</h2>
-        <div class="cifra" role="img" aria-label="74 euro"><span class="num" id="cifra" aria-hidden="true">74</span><span class="eur" aria-hidden="true">€</span></div>
+        <div class="cifra" role="img" aria-label="29 euro"><span class="num" id="cifra" aria-hidden="true">29</span><span class="eur" aria-hidden="true">€</span></div>
         <p class="al-mese">al mese per impresa</p>
         <p class="sotto">Il primo mese non lo paghi.</p>
       </div>
@@ -1315,7 +1315,7 @@ v.addEventListener('play',function(){b.classList.add('va');v.controls=true});})(
       <details><summary>I miei dati dove stanno?<span class="piu" aria-hidden="true"></span></summary><div class="risposta"><p>I dati della tua impresa sono separati da quelli degli altri clienti, accessibili solo a chi autorizzi tu, e salvati con backup.</p></div></details>
       <details><summary>Posso usare il mio listino prezzi?<span class="piu" aria-hidden="true"></span></summary><div class="risposta"><p>Sì: importi i listini nei formati originali (Excel, CSV, DBF, XPWE), anche più listini insieme.</p></div></details>
       <details><summary>Devo usare per forza l’intelligenza artificiale?<span class="piu" aria-hidden="true"></span></summary><div class="risposta"><p>No. L’assistente per i preventivi è un’opzione: puoi attivarlo o lasciarlo spento. Tutto il resto funziona allo stesso modo.</p></div></details>
-      <details><summary>Quanto costa? Posso provarla prima?<span class="piu" aria-hidden="true"></span></summary><div class="risposta"><p>74 € al mese per impresa, tutto incluso. Il primo mese è gratuito e senza impegno: se non ti convince, non paghi nulla.</p></div></details>
+      <details><summary>Quanto costa? Posso provarla prima?<span class="piu" aria-hidden="true"></span></summary><div class="risposta"><p>29 € al mese per impresa, tutto incluso. Il primo mese è gratuito e senza impegno: se non ti convince, non paghi nulla.</p></div></details>
     </div>
   </div>
 </section>
@@ -1622,7 +1622,7 @@ v.addEventListener('play',function(){b.classList.add('va');v.controls=true});})(
     mostra(0, false);
   }
 
-  /* prezzo: la cifra conta fino a 74 */
+  /* prezzo: la cifra conta fino a 29 */
   const cifra = document.getElementById('cifra');
   const box = document.getElementById('prezzo-box');
   if (anim && 'IntersectionObserver' in window) {
@@ -1631,7 +1631,7 @@ v.addEventListener('play',function(){b.classList.add('va');v.controls=true});})(
       if (!es[0].isIntersecting) return;
       ioP.disconnect();
       const t0 = performance.now(), dur = 1300;
-      const passo = t => { const k = Math.min(1, (t - t0) / dur); cifra.textContent = Math.round(74 * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(passo); };
+      const passo = t => { const k = Math.min(1, (t - t0) / dur); cifra.textContent = Math.round(29 * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(passo); };
       setTimeout(() => requestAnimationFrame(passo), 250);
     }, {threshold: .4});
     ioP.observe(box);
